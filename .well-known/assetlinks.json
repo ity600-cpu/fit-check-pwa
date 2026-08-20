@@ -1,0 +1,8 @@
+[{
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+          "namespace": "android_app",
+          "package_name": "com.trainer.fitcheck",
+          "sha256_cert_fingerprints": ["37:08:52:04:EA:EC:E1:21:E3:1C:D3:A7:59:5E:01:68:32:00:25:51:DE:0B:F6:AC:25:D7:38:55:40:41:CD:69"]
+    }
+}]
