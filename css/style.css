@@ -1,0 +1,328 @@
+:root {
+  --bg: #0a0e17;
+  --panel: #131a29;
+  --panel-2: #0e1420;
+  --border: #1f2a3d;
+  --accent: #3b82f6;
+  --accent-glow: #60a5fa;
+  --warn: #f0b429;
+  --text: #e6e9ef;
+  --sub: #8b93a7;
+  --mono: "Consolas", "SFMono-Regular", Menlo, monospace;
+  --sans: "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 상단바 / 탭 ---------- */
+#topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+.brand::before {
+  content: "●";
+  color: var(--accent);
+  margin-right: 8px;
+  font-size: 12px;
+}
+
+#tabs {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--sub);
+  padding: 8px 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---------- 본문 ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 18px 100px;
+}
+
+.tab-panel.hidden {
+  display: none;
+}
+
+.section-title {
+  font-size: 15px;
+  color: var(--sub);
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+
+.method-select {
+  margin-bottom: 18px;
+}
+.method-select label {
+  display: block;
+  font-size: 13px;
+  color: var(--sub);
+  margin-bottom: 6px;
+}
+
+select,
+input[type="number"],
+input[type="text"] {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 11px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: var(--sans);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+select:focus,
+input:focus {
+  border-color: var(--accent);
+}
+
+.calc-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.calc-form.hidden {
+  display: none;
+}
+.calc-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.calc-form .field.full {
+  grid-column: 1 / -1;
+}
+.calc-form label {
+  font-size: 12.5px;
+  color: var(--sub);
+}
+.calc-form .hint {
+  font-size: 11px;
+  color: var(--sub);
+  opacity: 0.75;
+}
+
+.warn-banner {
+  background: rgba(240, 180, 41, 0.12);
+  border: 1px solid var(--warn);
+  color: var(--warn);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.warn-banner.hidden {
+  display: none;
+}
+
+/* ---------- 결과 카드 ---------- */
+.result-card {
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.result-card.wide {
+  grid-column: 1 / -1;
+}
+.result-label {
+  font-size: 13px;
+  color: var(--sub);
+  margin-bottom: 6px;
+}
+.result-value {
+  font-family: var(--mono);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--accent-glow);
+}
+.result-value .unit {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--sub);
+  font-weight: 400;
+  margin-left: 8px;
+}
+.result-note {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--sub);
+}
+
+.subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.mini-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.mini-card.wide {
+  grid-column: 1 / -1;
+}
+.mini-label {
+  font-size: 12px;
+  color: var(--sub);
+  margin-bottom: 4px;
+}
+.mini-value {
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+@media (min-width: 640px) {
+  .subgrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- 면책 푸터 ---------- */
+#disclaimer {
+  position: sticky;
+  bottom: 0;
+  background: var(--panel-2);
+  border-top: 1px solid var(--border);
+  color: var(--sub);
+  font-size: 11.5px;
+  text-align: center;
+  padding: 10px 14px;
+}
+
+/* ---------- 온보딩 모달 ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 23, 0.85);
+  padding: 20px;
+}
+.modal.hidden {
+  display: none;
+}
+.modal-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  max-width: 380px;
+  width: 100%;
+}
+.modal-box h2 {
+  margin: 0 0 14px;
+  font-size: 19px;
+}
+.modal-box ol {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.modal-box button {
+  width: 100%;
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--sans);
+}
+
+@media (max-width: 480px) {
+  #topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  #tabs {
+    justify-content: space-between;
+  }
+  .tab-btn {
+    flex: 1;
+    text-align: center;
+  }
+  .result-value {
+    font-size: 28px;
+  }
+}

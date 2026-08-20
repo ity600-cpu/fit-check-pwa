@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>FIT CHECK — Cardio · 1RM · 회원상담 계산기</title>
+<meta name="description" content="Cardio(VO2max 운동검사 + 목표심박수·칼로리), 통합 1RM 계산기, 회원상담 자동계산(BMI·BMR·TDEE·목표체중)을 한 번에 — 트레이너를 위한 오프라인 계산기" />
+<meta name="theme-color" content="#0a0e17" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">FIT CHECK</div>
+    <nav id="tabs">
+      <button type="button" class="tab-btn active" data-tab="cardio">Cardio</button>
+      <button type="button" class="tab-btn" data-tab="onerm">1RM</button>
+      <button type="button" class="tab-btn" data-tab="member">회원상담</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== Cardio (최대하 운동검사 + 회원상담 심박/VO2max/칼로리) ===================== -->
+    <section id="tab-cardio" class="tab-panel">
+      <p class="section-title">검사·계산 항목을 선택하고 값을 입력하면 결과가 자동 계산됩니다.</p>
+
+      <div class="method-select">
+        <label for="cardio-method">검사 · 계산 항목</label>
+        <select id="cardio-method">
+          <optgroup label="최대하 운동검사 (VO2max)">
+            <option value="mile1">1마일 걷기 검사</option>
+            <option value="mile1_5">1.5마일 달리기/걷기 검사</option>
+            <option value="cooper12">12분 걷기/달리기 검사 (쿠퍼)</option>
+            <option value="walk6">6분 걷기 검사</option>
+          </optgroup>
+          <optgroup label="회원상담 (심박·VO2max·칼로리)">
+            <option value="hr">목표심박수 · VO2max · 칼로리</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <form id="form-mile1" class="calc-form" data-method="mile1" onsubmit="return false">
+        <div class="field"><label for="m1-weight">체중 (kg)</label><input type="number" id="m1-weight" inputmode="decimal" /></div>
+        <div class="field"><label for="m1-age">연령 (세)</label><input type="number" id="m1-age" inputmode="decimal" /></div>
+        <div class="field">
+          <label for="m1-sex">성별</label>
+          <select id="m1-sex"><option value="1">남</option><option value="0">여</option></select>
+        </div>
+        <div class="field"><label for="m1-time">시간 (분)</label><input type="number" id="m1-time" inputmode="decimal" /></div>
+        <div class="field full"><label for="m1-hr">심박수 (bpm)</label><input type="number" id="m1-hr" inputmode="decimal" /></div>
+      </form>
+
+      <form id="form-mile1_5" class="calc-form hidden" data-method="mile1_5" onsubmit="return false">
+        <div class="field full"><label for="m15-time">시간 (분)</label><input type="number" id="m15-time" inputmode="decimal" /></div>
+      </form>
+
+      <form id="form-cooper12" class="calc-form hidden" data-method="cooper12" onsubmit="return false">
+        <div class="field full"><label for="c12-distance">이동거리 (m)</label><input type="number" id="c12-distance" inputmode="decimal" /></div>
+      </form>
+
+      <form id="form-walk6" class="calc-form hidden" data-method="walk6" onsubmit="return false">
+        <div class="field"><label for="w6-distance">이동거리 (m)</label><input type="number" id="w6-distance" inputmode="decimal" /></div>
+        <div class="field"><label for="w6-age">연령 (세)</label><input type="number" id="w6-age" inputmode="decimal" /></div>
+        <div class="field"><label for="w6-weight">체중 (kg)</label><input type="number" id="w6-weight" inputmode="decimal" /></div>
+        <div class="field"><label for="w6-height">신장 (cm)</label><input type="number" id="w6-height" inputmode="decimal" /></div>
+        <div class="field"><label for="w6-hr">심박수 (bpm)</label><input type="number" id="w6-hr" inputmode="decimal" /></div>
+        <div class="field"><label for="w6-sbp">수축기혈압 (mmHg)</label><input type="number" id="w6-sbp" inputmode="decimal" /></div>
+      </form>
+
+      <form id="form-hr" class="calc-form hidden" data-method="hr" onsubmit="return false">
+        <div class="field"><label for="hr-age">나이 (세)</label><input type="number" id="hr-age" inputmode="decimal" /></div>
+        <div class="field"><label for="hr-weight">체중 (kg)</label><input type="number" id="hr-weight" inputmode="decimal" /></div>
+        <div class="field">
+          <label for="hr-rhr">안정시 심박수 (bpm)</label>
+          <input type="number" id="hr-rhr" inputmode="decimal" />
+          <span class="hint">기상 직후 또는 휴식 상태 측정</span>
+        </div>
+        <div class="field"><label for="hr-distance12">12분 달리기 거리 (m)</label><input type="number" id="hr-distance12" inputmode="decimal" /></div>
+        <div class="field full">
+          <label for="hr-intensity">목표심박수 강도 (%)</label>
+          <select id="hr-intensity">
+            <option value="10">10%</option><option value="20">20%</option><option value="30">30%</option>
+            <option value="40">40%</option><option value="50" selected>50%</option><option value="60">60%</option>
+            <option value="70">70%</option><option value="80">80%</option><option value="90">90%</option>
+          </select>
+        </div>
+      </form>
+
+      <div id="result-vo2max"></div>
+      <div id="result-hr" class="hidden"></div>
+    </section>
+
+    <!-- ===================== 1RM 계산기 ===================== -->
+    <section id="tab-onerm" class="tab-panel hidden">
+      <p class="section-title">사용 중량과 반복 횟수를 입력하면 5개 공식으로 1RM과 훈련중량을 자동 계산합니다.</p>
+
+      <form id="form-1rm" class="calc-form" onsubmit="return false">
+        <div class="field full"><label for="rm-exercise">운동 종목 (선택)</label><input type="text" id="rm-exercise" placeholder="예: 스쿼트/벤치/데드" /></div>
+        <div class="field"><label for="rm-weight">사용 중량 (kg)</label><input type="number" id="rm-weight" inputmode="decimal" /></div>
+        <div class="field">
+          <label for="rm-reps">반복 횟수 (회)</label>
+          <input type="number" id="rm-reps" inputmode="decimal" />
+          <span class="hint">권장 1~10회 (Mayhew는 2~10회)</span>
+        </div>
+        <div class="field full">
+          <label for="rm-method">산정 방식</label>
+          <select id="rm-method">
+            <option value="avgEB">평균(Epley+Brzycki)</option>
+            <option value="avg5">평균(5종)</option>
+            <option value="lombardi">Lombardi</option>
+            <option value="oconner">O'Conner</option>
+            <option value="epley">Epley</option>
+            <option value="brzycki">Brzycki</option>
+            <option value="mayhew">Mayhew(벤치)</option>
+          </select>
+        </div>
+      </form>
+
+      <div id="warn-1rm" class="warn-banner hidden"></div>
+      <div id="result-1rm"></div>
+    </section>
+
+    <!-- ===================== 회원상담 자동계산 ===================== -->
+    <section id="tab-member" class="tab-panel hidden">
+      <p class="section-title">기본 신체 정보와 활동계수, 섭취칼로리를 입력하면 BMI·BMR·TDEE와 목표체중 도달기간이 자동 계산됩니다.</p>
+
+      <form id="form-member" class="calc-form" onsubmit="return false">
+        <div class="field full"><label for="mem-name">이름 (선택)</label><input type="text" id="mem-name" placeholder="회원명" /></div>
+        <div class="field"><label for="mem-age">나이 (세)</label><input type="number" id="mem-age" inputmode="decimal" /></div>
+        <div class="field">
+          <label for="mem-sex">성별</label>
+          <select id="mem-sex"><option value="남">남</option><option value="여">여</option></select>
+        </div>
+        <div class="field"><label for="mem-height">키 (cm)</label><input type="number" id="mem-height" inputmode="decimal" /></div>
+        <div class="field"><label for="mem-weight">체중 (kg)</label><input type="number" id="mem-weight" inputmode="decimal" /></div>
+        <div class="field"><label for="mem-waist">허리둘레 (cm)</label><input type="number" id="mem-waist" inputmode="decimal" /></div>
+        <div class="field"><label for="mem-hip">힙둘레 (cm)</label><input type="number" id="mem-hip" inputmode="decimal" /></div>
+        <div class="field"><label for="mem-bodyfat">체지방률 (%)</label><input type="number" id="mem-bodyfat" inputmode="decimal" /></div>
+        <div class="field">
+          <label for="mem-lbm">제지방량 (kg, 선택)</label>
+          <input type="number" id="mem-lbm" inputmode="decimal" />
+          <span class="hint">미입력 시 체중×(1-체지방률)로 자동 계산</span>
+        </div>
+        <div class="field full">
+          <label for="mem-pal">활동계수 (PAL)</label>
+          <select id="mem-pal">
+            <option value="1.2">1.2 · 거의 운동 안 함 / 좌식</option>
+            <option value="1.375">1.375 · 가벼운 운동 주 1~3회</option>
+            <option value="1.55" selected>1.55 · 중간 운동 주 3~5회</option>
+            <option value="1.725">1.725 · 강한 운동 주 6~7회</option>
+            <option value="1.9">1.9 · 매우 강함 / 하루 2회 이상</option>
+          </select>
+        </div>
+        <div class="field"><label for="mem-goal-bodyfat">목표체지방률 (%)</label><input type="number" id="mem-goal-bodyfat" inputmode="decimal" /></div>
+        <div class="field"><label for="mem-intake">섭취칼로리 (kcal/일)</label><input type="number" id="mem-intake" inputmode="decimal" /></div>
+      </form>
+
+      <div id="result-member"></div>
+    </section>
+  </main>
+
+  <footer id="disclaimer">
+    본 계산 결과는 참고용 추정치이며, 의료적 진단이나 전문적 처방을 대체하지 않습니다.
+  </footer>
+
+  <div id="onboarding-modal" class="modal hidden">
+    <div class="modal-box">
+      <h2>FIT CHECK 사용법</h2>
+      <ol>
+        <li>상단 탭에서 Cardio · 1RM 계산기 · 회원상담 중 원하는 도구를 선택하세요.</li>
+        <li>입력칸에 값을 넣으면 결과가 실시간으로 자동 계산됩니다.</li>
+        <li>설치 후에는 인터넷 연결 없이도 그대로 사용할 수 있습니다.</li>
+      </ol>
+      <button type="button" id="onboarding-close">시작하기</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/calc-vo2max.js"></script>
+<script src="js/calc-1rm.js"></script>
+<script src="js/calc-hr.js"></script>
+<script src="js/calc-member.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
