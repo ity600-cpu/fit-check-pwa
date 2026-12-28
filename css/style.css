@@ -262,6 +262,10 @@ input:focus {
   text-align: center;
   padding: 10px 14px;
 }
+#disclaimer a {
+  color: var(--accent-glow);
+  white-space: nowrap;
+}
 
 /* ---------- 온보딩 모달 ---------- */
 .modal {

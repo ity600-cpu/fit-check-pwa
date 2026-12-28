@@ -1,0 +1,10 @@
+# 서명 키와 빌드 결과물은 절대 올리지 않는다
+release/
+*.keystore
+*.jks
+signing-key-info.txt
+*.aab
+*.apk
+
+# 편집기 설정
+.idea/
